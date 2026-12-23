@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALPS | Home Loan Portal</title>
+<style>
+:root{--navy:#082c52;--blue:#0878d1;--green:#19a66a;--ink:#173451;--muted:#6b7d8e}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--ink);
+  min-height:100vh;
+  background:
+    linear-gradient(90deg,rgba(235,244,250,.82),rgba(8,35,58,.48)),
+    url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=85")
+    center center / cover fixed no-repeat;
+}
+.topbar{min-height:95px;padding:20px 7%;display:flex;align-items:center;justify-content:space-between;color:#fff;background:rgba(4,34,66,.72);backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:12px}.brand-icon{font-size:34px;line-height:1}
+.brand h1{font-size:25px;letter-spacing:2px;margin:0}.brand small{display:block;margin-top:4px;opacity:.9;font-size:11px}
+.top-note{font-size:13px;letter-spacing:1px;text-transform:uppercase}
+.layout{min-height:calc(100vh - 95px);display:flex;align-items:center;justify-content:flex-end;padding:20px 7% 55px}
+.panel{width:min(100%,510px);background:rgba(255,255,255,.96);border:1px solid rgba(255,255,255,.7);border-radius:22px;padding:34px 38px;box-shadow:0 24px 70px rgba(0,0,0,.28);backdrop-filter:blur(14px)}
+.panel.wide{width:min(100%,720px)}
+.logo{text-align:center;margin-bottom:22px}.logo-mark{font-size:34px;color:#0873b9}.logo h2{margin:3px 0;color:var(--navy);font-size:26px;letter-spacing:2px}.logo p{margin:0;color:var(--muted);font-size:12px}
+.heading{text-align:center;margin:18px 0 24px}.heading h3{font-size:23px;margin:0 0 8px;color:var(--navy)}.heading p{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}.field{margin-bottom:14px}.field.full{grid-column:1/-1}
+label{display:block;font-size:12px;font-weight:700;color:#294c69;margin-bottom:7px}
+input,textarea{width:100%;border:1px solid #d4e0e9;border-radius:9px;padding:13px 13px;font-size:14px;color:#193b57;background:#fbfdff;outline:none}
+textarea{min-height:76px;resize:vertical}input:focus,textarea:focus{border-color:#1689ca;box-shadow:0 0 0 3px rgba(8,120,209,.11)}
+.btn{width:100%;border:0;border-radius:10px;padding:14px 18px;background:linear-gradient(100deg,#0878d1,#16a66a);color:white;font-size:15px;font-weight:700;cursor:pointer;margin-top:5px;box-shadow:0 8px 18px rgba(8,120,209,.2)}
+.btn:hover{filter:brightness(.96);transform:translateY(-1px)}.switch{text-align:center;color:var(--muted);font-size:13px;margin:19px 0 0}.link{color:#0878d1;font-weight:700;cursor:pointer;text-decoration:none}.link:hover{text-decoration:underline}
+.note{font-size:11px;color:#7b8d9a;line-height:1.5;text-align:center;margin:16px 0 0}
+.hidden{display:none!important}
+.success-icon{width:66px;height:66px;border-radius:50%;background:#e4f7ed;color:#13945d;display:grid;place-items:center;font-size:34px;margin:0 auto 14px}
+.profile{background:#f5f9fc;border:1px solid #e0eaf1;border-radius:13px;padding:18px;margin:20px 0}
+.profile h4{margin:0 0 14px;color:var(--navy)}.details{display:grid;grid-template-columns:1fr 1fr;gap:14px}.detail span{display:block;font-size:11px;color:#7a8b99;margin-bottom:4px}.detail strong{font-size:14px;overflow-wrap:anywhere}
+.customer-id{display:inline-block;background:#e8f5ef;color:#087447;padding:8px 13px;border-radius:20px;font-weight:700;font-size:13px;margin-top:8px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}.secondary{border:1px solid #cbdce8;background:#fff;color:#15547c;border-radius:9px;padding:12px;font-weight:700;cursor:pointer}
+.footer{position:fixed;bottom:0;left:0;right:0;padding:13px 6%;background:rgba(4,34,66,.88);color:white;display:flex;justify-content:space-between;font-size:12px}
+.status{font-size:12px;color:#13774e;background:#e8f8ef;padding:10px 12px;border-radius:8px;margin:12px 0}.loan-list{display:grid;gap:12px;margin:18px 0}.loan-card{border:1px solid #dce8f0;background:#f8fbfd;border-radius:12px;padding:16px}.cancel-loan-btn{margin-top:12px;padding:8px 13px;border:1px solid #c94b4b;border-radius:7px;background:#fff;color:#b42318;font-weight:700;cursor:pointer}.cancel-loan-btn:hover{background:#fff1f0}.loan-card h4{margin:0 0 10px;color:var(--navy)}.loan-meta{display:grid;grid-template-columns:1fr 1fr;gap:9px}.loan-meta span{font-size:11px;color:#718494}.loan-meta strong{display:block;font-size:13px;margin-top:3px;overflow-wrap:anywhere}.section-title{font-size:17px;color:var(--navy);margin:22px 0 12px}.form-divider{border:0;border-top:1px solid #e1eaf0;margin:22px 0}
+@media(max-width:760px){.topbar{padding:16px 5%}.top-note{display:none}.layout{justify-content:center;padding:10px 16px 65px}.panel,.panel.wide{padding:27px 22px}.form-grid,.details{grid-template-columns:1fr}.field.full{grid-column:auto}.footer{font-size:10px;gap:8px;flex-wrap:wrap}.brand h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-icon">⌂</div><div><h1>ALPS</h1><small>Automated Loan Processing System</small></div></div>
+  <div class="top-note">Your dream home · Our priority</div>
+</header>
+
+<main class="layout">
+  <!-- LOGIN SCREEN -->
+  <section class="panel" id="loginScreen">
+    <div class="logo"><div class="logo-mark">⌂</div><h2>ALPS</h2><p>Automated Loan Processing System</p></div>
+    <div class="heading"><h3>Welcome Back</h3><p>Sign in to continue your home loan journey.</p></div>
+    <form id="loginForm">
+      <div class="field"><label for="loginEmail">Email ID</label><input id="loginEmail" type="email" placeholder="Enter your email address" required></div>
+      <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" placeholder="Enter your password" required></div>
+      <button class="btn" type="submit">Login to Your Account →</button>
+    </form>
+    <p class="switch">New customer? <a class="link" id="showRegister">Create an account</a></p>
+    <p class="note">This is a frontend demonstration. Login authentication will be connected to the approved backend.</p>
+  </section>
+
+  <!-- REGISTRATION SCREEN -->
+  <section class="panel wide hidden" id="registerScreen">
+    <div class="logo"><div class="logo-mark">⌂</div><h2>ALPS</h2><p>Customer Registration</p></div>
+    <div class="heading"><h3>Create Your Customer Account</h3><p>Enter your personal and contact details to begin your home loan journey.</p></div>
+    <form id="registerForm">
+      <div class="form-grid">
+        <div class="field"><label for="customerName">Full Name *</label><input id="customerName" name="customerName" maxlength="150" placeholder="Enter your full name" required></div>
+        <div class="field"><label for="dob">Date of Birth *</label><input id="dob" name="dob" type="date" required></div>
+        <div class="field"><label for="mobile">Mobile Number *</label><input id="mobile" name="mobile" type="tel" maxlength="15" pattern="[0-9+ -]{10,15}" placeholder="Enter mobile number" required></div>
+        <div class="field"><label for="email">Email ID</label><input id="email" name="email" type="email" maxlength="150" placeholder="Enter email address (optional)"></div>
+        <div class="field"><label for="registerPassword">Create Password *</label><input id="registerPassword" name="registerPassword" type="password" minlength="6" maxlength="100" placeholder="Create a password (min. 6 characters)" required></div>
+        <div class="field full"><label for="address">Residential Address *</label><textarea id="address" name="address" maxlength="300" placeholder="House no., street, area" required></textarea></div>
+        <div class="field"><label for="city">City *</label><input id="city" name="city" maxlength="100" placeholder="Enter city" required></div>
+        <div class="field"><label for="pincode">PIN Code *</label><input id="pincode" name="pincode" maxlength="10" pattern="[0-9A-Za-z -]{4,10}" placeholder="Enter PIN code" required></div>
+      </div>
+      <div class="actions"><button class="btn" type="submit">Submit Registration →</button><button class="secondary" type="reset">Refresh</button></div>
+    </form>
+    <p class="switch">Already registered? <a class="link" id="showLogin">Back to Login</a></p>
+    <p class="note">* Required fields follow the proposed Day 1 customer registration requirements. Email is optional.</p>
+  </section>
+
+  <!-- LOAN APPLICATION DASHBOARD - SHOWN AFTER LOGIN -->
+  <section class="panel wide hidden" id="loanScreen">
+    <div class="logo"><div class="logo-mark">⌂</div><h2>ALPS</h2><p>Home Loan Customer Dashboard</p></div>
+    <div class="heading"><h3>Welcome to Your Loan Dashboard</h3><p>View your loan applications or submit a new home loan application.</p></div>
+    <div class="status" id="dashboardCustomer"></div>
+    <div class="actions">
+      <button class="btn" id="showLoanForm" type="button">+ Apply for a Home Loan</button>
+      <button class="secondary" id="logoutButton" type="button">Logout</button>
+    </div>
+    <h3 class="section-title">My Loan Applications</h3>
+    <div class="loan-list" id="loanList"></div>
+
+    <div id="loanFormArea" class="hidden">
+      <hr class="form-divider">
+      <h3 class="section-title">New Home Loan Application</h3>
+      <form id="loanForm">
+        <div class="form-grid">
+          <div class="field"><label for="loanAmount">Requested Loan Amount (₹) *</label><input id="loanAmount" type="number" min="10000" step="1000" placeholder="e.g. 2500000" required></div>
+          <div class="field"><label for="loanTenure">Loan Tenure (Years) *</label><input id="loanTenure" type="number" min="1" max="30" placeholder="e.g. 20" required></div>
+          <div class="field"><label for="employmentType">Employment Type *</label><select id="employmentType" required><option value="">Select employment type</option><option>Salaried</option><option>Self-employed</option></select></div>
+          <div class="field"><label for="monthlyIncome">Monthly Income (₹) *</label><input id="monthlyIncome" type="number" min="1" placeholder="Enter monthly income" required></div>
+          <div class="field"><label for="propertyValue">Property Value (₹) *</label><input id="propertyValue" type="number" min="1" placeholder="Enter estimated property value" required></div>
+          <div class="field"><label for="loanPurpose">Loan Purpose *</label><select id="loanPurpose" required><option value="">Select purpose</option><option>Purchase a new house</option><option>Purchase a resale house</option><option>Construction of house</option><option>Home renovation</option></select></div>
+          <div class="field full"><label for="propertyLocation">Property Location / Address *</label><textarea id="propertyLocation" placeholder="Enter the property location or address" required></textarea></div>
+        </div>
+        <button class="btn" type="submit">Submit Loan Application →</button>
+      </form>
+      <p class="switch"><a class="link" id="cancelLoanForm">Cancel and return to applications</a></p>
+    </div>
+    <p class="note">Frontend demo only. Applications are saved in this browser. Live submission and retrieval will use the proposed Spring Boot APIs and SQL Server database.</p>
+  </section>
+
+  <!-- NEXT PAGE / CUSTOMER SUMMARY -->
+  <section class="panel wide hidden" id="customerScreen">
+    <div class="success-icon">✓</div>
+    <div class="heading"><h3>Registration Successful!</h3><p>Your details have been captured in this demo. Here is your customer profile.</p><div class="customer-id" id="customerId"></div></div>
+    <div class="profile">
+      <h4>Customer Details</h4>
+      <div class="details" id="customerDetails"></div>
+    </div>
+    <div class="status">Next step: use your Customer ID when submitting a loan application.</div>
+    <div class="actions">
+      <button class="secondary" id="editDetails" type="button">Back to Registration</button>
+      <button class="btn" id="returnLogin" type="button">Go to Login</button>
+    </div>
+    <p class="note">This sample stores the registration in this browser only. The Customer ID is a demo ID; the live application will generate it from SQL Server after backend integration.</p>
+  </section>
+</main>
+
+<footer class="footer"><span>♢ Secure · Reliable · Transparent</span><span>ALPS – Automated Loan Processing System</span></footer>
+
+<script>
+const loginScreen = document.getElementById('loginScreen');
+const registerScreen = document.getElementById('registerScreen');
+const customerScreen = document.getElementById('customerScreen');
+const loanScreen = document.getElementById('loanScreen');
+
+function showScreen(screen){
+  [loginScreen, registerScreen, customerScreen, loanScreen].forEach(s => s.classList.add('hidden'));
+  screen.classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('showRegister').addEventListener('click',()=>showScreen(registerScreen));
+document.getElementById('showLogin').addEventListener('click',()=>showScreen(loginScreen));
+document.getElementById('editDetails').addEventListener('click',()=>showScreen(registerScreen));
+document.getElementById('returnLogin').addEventListener('click',()=>showScreen(loginScreen));
+document.getElementById('showLoanForm').addEventListener('click',()=>{
+  document.getElementById('loanFormArea').classList.remove('hidden');
+  document.getElementById('loanFormArea').scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('cancelLoanForm').addEventListener('click',()=>{
+  document.getElementById('loanFormArea').classList.add('hidden');
+});
+document.getElementById('logoutButton').addEventListener('click',()=>showScreen(loginScreen));
+
+function safeText(value){
+  return String(value || 'Not provided').replace(/[&<>"']/g, ch => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[ch]));
+}
+
+
+function getLoanApplications(customerId){
+  const all = JSON.parse(localStorage.getItem('alpsDemoLoans') || '[]');
+  // Show only active submitted applications. Cancelled applications must never appear on the dashboard.
+  return all.filter(app => app.customerId === customerId && app.status === 'Submitted');
+}
+function renderLoanApplications(customer){
+  document.getElementById('dashboardCustomer').textContent =
+    'Customer ID: ' + customer.customerId + '  |  Customer: ' + customer.name;
+  const apps = getLoanApplications(customer.customerId);
+  const list = document.getElementById('loanList');
+  if(!apps.length){
+    list.innerHTML = '<div class="profile">You have not submitted any loan applications yet. Select “Apply for a Home Loan” to get started.</div>';
+    return;
+  }
+  list.innerHTML = apps.map(app => `
+    <div class="loan-card">
+      <h4>${safeText(app.applicationId)} <span style="float:right;color:#13774e;font-size:12px">${safeText(app.status)}</span></h4>
+      <div class="loan-meta">
+        <div><span>Requested Amount</span><strong>₹${Number(app.loanAmount).toLocaleString('en-IN')}</strong></div>
+        <div><span>Loan Tenure</span><strong>${safeText(app.loanTenure)} years</strong></div>
+        <div><span>Purpose</span><strong>${safeText(app.loanPurpose)}</strong></div>
+        <div><span>Employment</span><strong>${safeText(app.employmentType)}</strong></div>
+      </div>
+      ${app.status === 'Submitted' ? `<button class="cancel-loan-btn" type="button" data-cancel-loan="${safeText(app.applicationId)}">Cancel Loan</button>` : ''}
+    </div>`).join('');
+}
+function openLoanDashboard(customer){
+  renderLoanApplications(customer);
+  document.getElementById('loanFormArea').classList.add('hidden');
+  showScreen(loanScreen);
+}
+
+document.getElementById('loanList').addEventListener('click', function(event){
+  const button = event.target.closest('[data-cancel-loan]');
+  if(!button) return;
+  const applicationId = button.dataset.cancelLoan;
+  if(!confirm('Are you sure you want to cancel loan application ' + applicationId + '?')) return;
+
+  const customer = JSON.parse(localStorage.getItem('alpsDemoCustomer') || 'null');
+  const all = JSON.parse(localStorage.getItem('alpsDemoLoans') || '[]');
+  const application = all.find(app => app.applicationId === applicationId && customer && app.customerId === customer.customerId);
+  if(!application || application.status !== 'Submitted'){
+    alert('This loan application cannot be cancelled.');
+    return;
+  }
+  // Remove the cancelled application so it no longer appears in the customer's dashboard.
+  const remainingApplications = all.filter(app => app.applicationId !== applicationId);
+  localStorage.setItem('alpsDemoLoans', JSON.stringify(remainingApplications));
+  renderLoanApplications(customer);
+  alert('Loan application ' + applicationId + ' has been cancelled and removed from your applications.');
+});
+
+document.getElementById('registerForm').addEventListener('submit', function(event){
+  event.preventDefault();
+  if(!this.reportValidity()) return;
+
+  const customer = {
+    name: document.getElementById('customerName').value.trim(),
+    dob: document.getElementById('dob').value,
+    mobile: document.getElementById('mobile').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    password: document.getElementById('registerPassword').value,
+    address: document.getElementById('address').value.trim(),
+    city: document.getElementById('city').value.trim(),
+    pincode: document.getElementById('pincode').value.trim()
+  };
+
+  // Demo-only browser storage. Replace this with POST /api/customers in Spring Boot.
+  const demoId = 'ALPS' + Date.now().toString().slice(-7);
+  customer.customerId = demoId;
+  localStorage.setItem('alpsDemoCustomer', JSON.stringify(customer));
+
+  document.getElementById('customerId').textContent = 'Customer ID: ' + demoId;
+  const rows = [
+    ['Customer Name',customer.name],['Date of Birth',customer.dob],
+    ['Mobile Number',customer.mobile],['Email ID',customer.email],
+    ['Address',customer.address],['City',customer.city],['PIN Code',customer.pincode]
+  ];
+  document.getElementById('customerDetails').innerHTML = rows.map(([label,value]) =>
+    `<div class="detail"><span>${label}</span><strong>${safeText(value)}</strong></div>`
+  ).join('');
+  showScreen(customerScreen);
+});
+
+document.getElementById('loginForm').addEventListener('submit',function(event){
+  event.preventDefault();
+  const saved = localStorage.getItem('alpsDemoCustomer');
+  if(!saved){
+    alert('No demo customer registration found. Please create an account first.');
+    showScreen(registerScreen);
+    return;
+  }
+  const customer = JSON.parse(saved);
+  const enteredEmail = document.getElementById('loginEmail').value.trim().toLowerCase();
+  if(customer.email && enteredEmail !== customer.email.toLowerCase()){
+    alert('This demo email does not match the registered customer. Please use the registered email.');
+    return;
+  }
+  const enteredPassword = document.getElementById('loginPassword').value;
+  if(enteredPassword !== customer.password){
+    alert('Incorrect password. Please enter the password you created during registration.');
+    return;
+  }
+  alert('Demo login successful. Opening your loan applications.');
+  openLoanDashboard(customer);
+  return;
+  document.getElementById('customerId').textContent = 'Customer ID: ' + customer.customerId;
+  const rows = [
+    ['Customer Name',customer.name],['Date of Birth',customer.dob],
+    ['Mobile Number',customer.mobile],['Email ID',customer.email],
+    ['Address',customer.address],['City',customer.city],['PIN Code',customer.pincode]
+  ];
+  document.getElementById('customerDetails').innerHTML = rows.map(([label,value]) =>
+    `<div class="detail"><span>${label}</span><strong>${safeText(value)}</strong></div>`
+  ).join('');
+  showScreen(customerScreen);
+});
+
+document.getElementById('loanForm').addEventListener('submit', function(event){
+  event.preventDefault();
+  if(!this.reportValidity()) return;
+  const customer = JSON.parse(localStorage.getItem('alpsDemoCustomer') || 'null');
+  if(!customer){
+    alert('Please register or log in before applying for a loan.');
+    showScreen(loginScreen);
+    return;
+  }
+  const application = {
+    applicationId: 'ALPS-LOAN-' + Date.now().toString().slice(-7),
+    customerId: customer.customerId,
+    loanAmount: document.getElementById('loanAmount').value,
+    loanTenure: document.getElementById('loanTenure').value,
+    employmentType: document.getElementById('employmentType').value,
+    monthlyIncome: document.getElementById('monthlyIncome').value,
+    propertyValue: document.getElementById('propertyValue').value,
+    loanPurpose: document.getElementById('loanPurpose').value,
+    propertyLocation: document.getElementById('propertyLocation').value.trim(),
+    status: 'Submitted'
+  };
+  const all = JSON.parse(localStorage.getItem('alpsDemoLoans') || '[]');
+  all.push(application);
+  localStorage.setItem('alpsDemoLoans', JSON.stringify(all));
+  this.reset();
+  alert('Loan application submitted successfully! Application ID: ' + application.applicationId);
+  renderLoanApplications(customer);
+  document.getElementById('loanFormArea').classList.add('hidden');
+  showScreen(loanScreen);
+});
+
+</script>
+</body>
+</html>
